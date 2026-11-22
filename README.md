@@ -1,5 +1,3 @@
-# Comfy2Nuke_Relight
-Pack multi-pass EXRs (Depth, Normals, Mattes, Lighting) in ComfyUI and unpack/relight them in Nuke.
 # Comfy2Nuke Relight
 
 Bridge **ComfyUI** and **Foundry Nuke** with a multi-pass EXR workflow. Pack AI-generated beauty, lighting, depth, normal, and matte passes into a single multi-channel EXR in ComfyUI, then unpack, relight, and color-grade everything inside Nuke.
