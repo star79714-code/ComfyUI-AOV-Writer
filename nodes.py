@@ -61,7 +61,7 @@ class MLEXR_AddPass:
                 "layer_name": ("STRING", {"default": "aov"}),
             },
             "optional": {
-                "passes": (PASSES_TYPE, {"tooltip": "Optional: previous 'EXR Add Pass' in the chain"}),
+                "passes": (PASSES_TYPE, {"tooltip": "Optional: previous 'AOV Add Pass' in the chain"}),
             },
         }
 
@@ -97,7 +97,7 @@ class MLEXR_Writer:
                 "alpha": ("MASK",),
                 "extra_passes": (PASSES_TYPE, {
                     "tooltip": "Optional chain input: connect the 'passes' output of an "
-                               "'EXR Add Pass' node here. Not needed for normal use; the "
+                               "'AOV Add Pass' node here. Not needed for normal use; the "
                                "pass_N sockets grow automatically.",
                 }),
             }),
@@ -132,11 +132,11 @@ class MLEXR_Writer:
                 half=(bit_depth == "16-bit half"),
             )
         except EXRWriteError as e:
-            raise ValueError(f"[Comfy2Nuke Relight] {e}") from None
+            raise ValueError(f"[AOV Writer] {e}") from None
 
         layer_count = sum(1 for _, t in passes if t is not None)
         first, last = written[0], written[-1]
-        msg = (f"[Comfy2Nuke Relight] wrote {len(written)} file(s) with {layer_count} pass(es): {first}"
+        msg = (f"[AOV Writer] wrote {len(written)} file(s) with {layer_count} pass(es): {first}"
                + (f" ... {os.path.basename(last)}" if len(written) > 1 else ""))
         print(msg)
         return {"ui": {"text": [msg]}}
@@ -147,8 +147,8 @@ NODE_CLASS_MAPPINGS = {
     "MLEXR_AddPass": MLEXR_AddPass,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "MLEXR_Writer": "Comfy2Nuke Relight (Multilayer EXR Writer)",
-    "MLEXR_AddPass": "EXR Add Pass",
+    "MLEXR_Writer": "AOV Writer (Multilayer EXR)",
+    "MLEXR_AddPass": "AOV Add Pass (EXR)",
 }
 
 WEB_DIRECTORY = "./js"

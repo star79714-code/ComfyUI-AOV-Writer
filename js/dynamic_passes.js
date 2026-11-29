@@ -1,4 +1,4 @@
-// Comfy2Nuke Relight: auto-growing pass sockets for the Multilayer EXR Writer.
+// ComfyUI AOV Writer: auto-growing pass sockets for the AOV Writer node.
 //
 // The node always shows exactly one empty "pass_N" socket at the bottom.
 // Connect it and a new empty one appears. Disconnect a pass and it is removed,
@@ -120,7 +120,7 @@ function sync(node) {
 }
 
 app.registerExtension({
-    name: "Comfy2Nuke.Relight.DynamicPasses",
+    name: "ComfyUI.AOVWriter.DynamicPasses",
 
     async beforeRegisterNodeDef(nodeType, nodeData) {
         if (nodeData.name !== NODE_CLASS) return;
